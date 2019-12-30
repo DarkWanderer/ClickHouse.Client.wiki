@@ -13,6 +13,7 @@ Using `ClickHouseBulkCopy` requires:
 
 * `ClickHouseBulkCopy` utilizes TPL Dataflow to process batches of data, in 4 parallel insertion 'threads' by default
 * Following parameters are tweakable: `BatchSize`, `MaxDegreeOfParallelism`
+* Before copying, a `SELECT * FROM <table> LIMIT 0` query is performed to get information about target table structure
 
 ## Example usage
 ```
