@@ -11,7 +11,7 @@ Using `ClickHouseBulkCopy` requires:
 
 ## Notes
 
-* `ClickHouseBulkCopy` utilizes TPL Dataflow to process batches of data
+* `ClickHouseBulkCopy` utilizes TPL Dataflow to process batches of data, in 4 parallel insertion 'threads' by default
 * Following parameters are tweakable: `BatchSize`, `MaxDegreeOfParallelism`
 
 ## Example usage
