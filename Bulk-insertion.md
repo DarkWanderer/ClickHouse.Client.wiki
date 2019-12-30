@@ -1,0 +1,31 @@
+## Rationale
+
+ClickHouse is specialized in storing huge volumes of logs/metrics data. While it can accept single-row inserts (and this client supports them), the specialized MergeTree family engines work best when data is inserted in bulk. ClickHouse.Client supports this scenario via specialized `ClickHouseBulkCopy` class
+
+## Overview
+
+Using `ClickHouseBulkCopy` requires:
+* Target connection (`ClickHouseConnection` instance)
+* Target table name (`DestinationTableName` property)
+* Data source (`IDataReader` or `IEnumerable<object[]>`)
+
+## Notes
+
+* `ClickHouseBulkCopy` utilizes TPL Dataflow to process batches of data
+* Following parameters are tweakable: `BatchSize`, `MaxDegreeOfParallelism`
+
+## Example usage
+```
+using var connection = new ClickHouseConnection("Host=<host>;Driver=Binary;<..other..>");
+
+using var bulkCopyInterface = new ClickHouseBulkCopy(connection)
+{
+    DestinationTableName = "<database>.<table>",
+    BatchSize = 100000
+};
+
+// Example data to test
+var values = Enumerable.Range(0, count).Select(i => new object[] { (long)i });
+await bulkCopyInterface.WriteToServerAsync(values);
+Console.WriteLine(bulkCopyInterface.RowsWritten);
+```
