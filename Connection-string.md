@@ -6,7 +6,7 @@
 |Host|ClickHouse server address|`localhost`|
 |Port|ClickHouse server port|`8123`|
 |Driver|select driver for use. Values: Binary, JSON, TSV|`Binary`|
-|Compression|Enables or disables compression when transferring data (WIP)|`false`|
+|Compression|Enables or disables compression of data|`false`|
 
 Example:
 `Host=clickhouse;Port=8123;Username=default;password=;Database=default`
