@@ -11,7 +11,7 @@ Using `ClickHouseBulkCopy` requires:
 
 ## Notes
 
-* `ClickHouseBulkCopy` utilizes TPL Dataflow to process batches of data, in 4 parallel insertion 'threads' by default
+* To make best use of `ClickHouseBulkCopy` utilizes TPL to process batches of data, with up to 4 parallel insertion tasks by default (tweakable)
 * Following parameters are tweakable: `BatchSize`, `MaxDegreeOfParallelism`
 * Before copying, a `SELECT * FROM <table> LIMIT 0` query is performed to get information about target table structure. Types of provided objects must (reasonably) match the target table - i.e. it is pointless to try to write string to integer column, so an exception will be thrown on such attempt
 
