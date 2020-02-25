@@ -12,6 +12,7 @@ Using `ClickHouseBulkCopy` requires:
 ## Notes
 
 * To make best use of ClickHouse properties, `ClickHouseBulkCopy` utilizes TPL to process batches of data, with up to 4 parallel insertion tasks (tweakable)
+* Column names can be optionally provided if source data has less columns than target table
 * Following parameters are tweakable: `BatchSize`, `MaxDegreeOfParallelism`
 * Before copying, a `SELECT * FROM <table> LIMIT 0` query is performed to get information about target table structure. Types of provided objects must (reasonably) match the target table - i.e. it is pointless to try to write string to integer column, so an exception will be thrown on such attempt
 
