@@ -8,6 +8,7 @@
 |Driver|select driver for use. Values: Binary, JSON, TSV|`Binary`|
 |Compression|Enables or disables compression of data|`false`|
 |UseSession|Enables use of server sessions|`false`|
+|Timeout|Sets HTTP timeout length|`120`|
 
 Example:
 `Host=clickhouse;Port=8123;Username=default;password=;Database=default`
