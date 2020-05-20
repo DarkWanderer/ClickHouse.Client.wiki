@@ -2,5 +2,7 @@ To pass parameters in query, [ClickHouse parameter formatting](https://clickhous
 `{<name>:<data type>}`
 
 ### Examples
+
 `SELECT * FROM table WHERE a = {param:Array(UInt16)}`
+
 `SELECT * FROM table WHERE val = {tuple_in_tuple:Tuple(UInt8, Tuple(String, UInt8))}`
