@@ -9,6 +9,7 @@
 |Compression|Enables GZip compression of data|`false`|
 |UseSession|Enables use of server sessions|`false`|
 |Timeout|Sets HTTP timeout duration|`120`|
+|Protocol|Sets protocol used (HTTP or HTTPS)|`http`|
 
 Example:
 `Host=clickhouse;Port=8123;Username=default;password=;Database=default`
