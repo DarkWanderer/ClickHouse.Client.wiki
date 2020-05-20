@@ -5,7 +5,7 @@
 |Password|Authentication password||
 |Host|ClickHouse server address|`localhost`|
 |Port|ClickHouse server port|`8123`|
-|Driver|select driver for use. Values: Binary, JSON, TSV|`Binary`|
+|Driver|[Deprecated]select driver for use. Values: Binary, JSON, TSV|`Binary`|
 |Compression|Enables GZip compression of data|`false`|
 |UseSession|Enables use of server sessions|`false`|
 |Timeout|Sets HTTP timeout duration|`120`|
