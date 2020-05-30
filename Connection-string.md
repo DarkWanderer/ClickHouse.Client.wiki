@@ -8,7 +8,7 @@
 |Driver|**Deprecated** - select driver for use. Values: Binary, JSON, TSV|`Binary`|
 |Compression|Enables GZip compression of data|`false`|
 |UseSession|Enables use of server sessions|`false`|
-|SessionId|Allows to provide an explicit session ID|random GUID|
+|SessionId|Explicitly session ID (string)|random GUID|
 |Timeout|Sets HTTP timeout duration|`120`|
 |Protocol|Sets protocol used (HTTP or HTTPS)|`http`|
 
