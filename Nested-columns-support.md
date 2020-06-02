@@ -1,7 +1,11 @@
 ClickHouse's support for `Nested` columns has limitations - namely, `Nested` columns cannot be `SELECT`ed/`INSERT`ed directly. However, they can be worked with using array semantics, and `ClickHouse.Client` supports it.
 
 For example, given table with following structure:
-`CREATE TABLE IF NOT EXISTS test.nested (id UInt32, params Nested (param_id UInt8, param_val String)) ENGINE = Memory`
+
+```SQL
+CREATE TABLE IF NOT EXISTS test.nested (id UInt32, params Nested (param_id UInt8, param_val String)) ENGINE = Memory
+```
+
 ClickHouse will treat it as table with 3 fields:
 
 * id: UInt32, 
