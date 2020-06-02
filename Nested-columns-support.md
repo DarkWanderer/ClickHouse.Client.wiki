@@ -6,7 +6,7 @@ For example, given table with following structure:
 CREATE TABLE IF NOT EXISTS test.nested (id UInt32, params Nested (param_id UInt8, param_val String)) ENGINE = Memory
 ```
 
-ClickHouse will treat it as table with 3 fields:
+For query purposes, ClickHouse will treat it as table with 3 fields:
 
 * id: UInt32, 
 * params.param_id: Array(UInt8)
