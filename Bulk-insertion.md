@@ -17,7 +17,7 @@ Using `ClickHouseBulkCopy` requires:
 * Before copying, a `SELECT * FROM <table> LIMIT 0` query is performed to get information about target table structure. Types of provided objects must (reasonably) match the target table - i.e. it is pointless to try to write string to integer column, so an exception will be thrown on such attempt
 
 ## Example usage
-```
+```C#
 using var connection = new ClickHouseConnection("Host=<host>;Driver=Binary;<..other..>");
 
 using var bulkCopyInterface = new ClickHouseBulkCopy(connection)
