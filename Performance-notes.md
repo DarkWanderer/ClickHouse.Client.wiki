@@ -1,3 +1,3 @@
-Clickhouse.Client uses streaming when reading data (without using extra memory), and parallel batch processing when using `BulkCopy`. 
+Clickhouse.Client uses streaming when reading data (without using extra memory), and parallel batch processing when using `BulkCopy`.
 
-Streaming is able to saturate 1Gbit/s network uncompressed, and uses around 40-50Mbit/s in compressed mode. Note that complex types (Tuple, Array) may reduce read performance due to extra allocations/boxing
+It is strongly recommended to enable compression as uncompressed stream can easily saturate 1Gbit/s network. Starting from version 2.0, compression will be turned on by default.
