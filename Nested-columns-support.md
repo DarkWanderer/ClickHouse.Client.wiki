@@ -28,6 +28,7 @@ CollectionAssert.AreEquivalent(new[] { 1, 2, 3 }, values[1] as IEnumerable); // 
 CollectionAssert.AreEquivalent(new[] { "v1", "v2", "v3" }, values[2] as IEnumerable); // `params.param_val` pseudo-column
 ```
 
-See also:
-[ClickHouse docs on Nested](https://clickhouse.tech/docs/ru/sql-reference/data-types/nested-data-structures/nested/)
-[[Bulk insertion]]
+### See also
+
+* [ClickHouse docs on Nested](https://clickhouse.tech/docs/ru/sql-reference/data-types/nested-data-structures/nested/)
+* [[Bulk insertion]]
