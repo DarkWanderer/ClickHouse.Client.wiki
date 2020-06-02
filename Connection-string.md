@@ -6,7 +6,7 @@
 |Host|ClickHouse server address|`localhost`|
 |Port|ClickHouse server port|`8123`|
 |Driver|**Deprecated** - select driver for use. Values: Binary, JSON, TSV|`Binary`|
-|Compression|Enables GZip compression of data|`false`|
+|Compression|Enables GZip compression of data|`true` from version 2.0, `false` earlier|
 |UseSession|Enables use of server sessions|`false`|
 |SessionId|Explicitly set session ID (string)|random GUID|
 |Timeout|Sets HTTP timeout duration|`120`|
