@@ -1,3 +1,0 @@
-ClickHouse is a database optimized for maximum throughput in records/second in any query. `ClickHouse.Client` inherits that philosophy - default connection settings are tuned to maximize *throughput over network* in multiple threads, by using `Compression=true` by default.
-
-If query latency is more important than throughput (i.e. there are a lot of queries returning small results), it is recommended to turn compression off
