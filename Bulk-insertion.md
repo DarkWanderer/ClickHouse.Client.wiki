@@ -27,8 +27,8 @@ using var bulkCopyInterface = new ClickHouseBulkCopy(connection)
     BatchSize = 100000
 };
 
-// Example data to test
-var values = Enumerable.Range(0, count).Select(i => new object[] { (long)i });
+// Example data to insert
+var values = Enumerable.Range(0, 1000000).Select(i => new object[] { (long)i });
 await bulkCopyInterface.WriteToServerAsync(values);
 Console.WriteLine(bulkCopyInterface.RowsWritten);
 ```
