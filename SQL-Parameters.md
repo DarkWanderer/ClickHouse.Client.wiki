@@ -3,6 +3,10 @@ To pass parameters in query, [ClickHouse parameter formatting](https://clickhous
 {<name>:<data type>}
 ```
 
+### Notes
+
+SQL 'bind' parameters are passed as HTTP URI query parameters, so using too many of them may result in a "URL too long" exception. To insert large volume of records, consider using [[Bulk insertion]] functionality
+
 ### Examples
 
 ```SQL
