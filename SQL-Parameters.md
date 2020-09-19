@@ -16,3 +16,7 @@ SELECT {value:Array(UInt16)} as value
 ```SQL
 SELECT * FROM table WHERE val = {tuple_in_tuple:Tuple(UInt8, Tuple(String, UInt8))}
 ```
+
+```SQL
+INSERT INTO table VALUES ({val1:Int32, val2:Array(UInt8)})
+```
