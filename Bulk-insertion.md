@@ -15,7 +15,7 @@ Using `ClickHouseBulkCopy` requires:
 * Column names can be optionally provided if source data has less columns than target table
 * Following parameters are tweakable: `Columns`, `BatchSize`, `MaxDegreeOfParallelism`
 * Before copying, a `SELECT * FROM <table> LIMIT 0` query is performed to get information about target table structure. Types of provided objects must (reasonably) match the target table - i.e. it is pointless to try to write string to integer column, so an exception will be thrown on such attempt
-* It's recommended to not use sessions when using Bulk insertion, or set `MaxDegreeOfParallelism` to 1
+* *Sessions are not compatible with parallel insertion*. Connection passed to `ClickHouseBulkCopy` must have sessions disabled, _or_ `MaxDegreeOfParallelism` must be set to `1`
 
 ## Example usage
 ```C#
