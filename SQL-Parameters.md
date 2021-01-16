@@ -1,4 +1,4 @@
-To pass parameters in query, [ClickHouse parameter formatting](https://clickhouse.tech/docs/ru/interfaces/cli/) must be used, in following form:
+To pass parameters in query, [ClickHouse parameter formatting](https://clickhouse.tech/docs/en/interfaces/cli/#cli-queries-with-parameters) must be used, in following form:
 ```
 {<name>:<data type>}
 ```
