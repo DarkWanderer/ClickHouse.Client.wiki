@@ -15,6 +15,6 @@ For DI environments, there is a bespoke constructor `ClickHouseConnection(string
 
 ### See also
 
-Connection pool settings: https://docs.microsoft.com/ru-ru/dotnet/api/system.net.http.httpclienthandler.maxconnectionsperserver?view=net-6.0
-Notes on pooling: https://www.stevejgordon.co.uk/httpclient-connection-pooling-in-dotnet-core
-HttpClient docs: https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient?view=net-6.0
+* [HttpClientHandler settings](https://docs.microsoft.com/ru-ru/dotnet/api/system.net.http.httpclienthandler.maxconnectionsperserver?view=net-6.0)
+* [Steve J. Gordon's notes on HttpClient](https://www.stevejgordon.co.uk/httpclient-connection-pooling-in-dotnet-core)
+* [HttpClient documentation](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient?view=net-6.0)
