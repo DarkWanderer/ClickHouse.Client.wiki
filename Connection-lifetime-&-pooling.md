@@ -1,3 +1,5 @@
+### Overview
+
 `ClickHouse.Client` uses `System.Net.Http.HttpClient` under the hood. `HttpClient` has a per-endpoint connection pool. As a consequence:
 
 - a `ClickHouseConnection` object does not have 1:1 mapping to TCP connections - multiple `ClickHouseConnection` requests will be multiplexed through several (2 by default) TCP connections per server
@@ -6,7 +8,7 @@
 
 For DI environments, there is a bespoke constructor `ClickHouseConnection(string connectionString, IHttpClientFactory httpClientFactory, string httpClientName = "")` which allows to generalize HTTP client settings
 
-### Usage recommendations
+### Recommendations
 
 * A `ClickHouseConnection` represents a "session" with the server. It performs feature discovery by querying server version (so there is a minor overhead), but generally it is safe to create and destroy such objects multiple times
 * Recommended lifetime for a connection is one connection object per large "transaction" spanning multiple queries. There is a minor overhead on connection startup, so it's not recommended to create a connection object for each query
