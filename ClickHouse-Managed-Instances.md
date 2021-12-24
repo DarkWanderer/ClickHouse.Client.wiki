@@ -18,4 +18,4 @@ ASCII $HOME\.clickhouse\YandexInternalRootCA.crt;
 Import-Certificate -FilePath  $HOME\.clickhouse\YandexInternalRootCA.crt -CertStoreLocation cert:\CurrentUser\Root
 ```
 
-See [official documentation](https://cloud.yandex.com/en/docs/managed-clickhouse/operations/connect)
+See [official documentation](https://cloud.yandex.com/en-ru/docs/managed-clickhouse/operations/connect#get-ssl-cert)
