@@ -19,7 +19,7 @@ Using `ClickHouseBulkCopy` requires:
 
 ## Example usage
 ```C#
-using var connection = new ClickHouseConnection("Host=<host>;Driver=Binary;<..other..>");
+using var connection = new ClickHouseConnection("Host=<host>;<..other parameters..>");
 
 using var bulkCopyInterface = new ClickHouseBulkCopy(connection)
 {
