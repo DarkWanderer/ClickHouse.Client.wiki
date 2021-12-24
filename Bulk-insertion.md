@@ -18,7 +18,7 @@ Using `ClickHouseBulkCopy` requires:
 * **Sessions are not compatible with parallel insertion**. Connection passed to `ClickHouseBulkCopy` must have sessions disabled, _or_ `MaxDegreeOfParallelism` must be set to `1`
 
 ## Example usage
-```C#
+```csharp
 using var connection = new ClickHouseConnection("Host=<host>;<..other parameters..>");
 
 using var bulkCopyInterface = new ClickHouseBulkCopy(connection)
