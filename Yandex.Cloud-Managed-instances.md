@@ -1,6 +1,6 @@
 `ClickHouse.Client` supports connecting to "managed" ClickHouse instances in Yandex.Cloud. As Yandex.Cloud has its own [root certification authority](https://storage.yandexcloud.net/cloud-certs/CA.pem), its certificate needs to be installed in system before one can connect to managed instance using SSL
 
-# Option 1: Add custom certificate check with Yandex Root CA pinning
+# Option 1: Certificate pinning
 
 ```c#
         private static bool ServerCertificateCustomValidation(HttpRequestMessage requestMessage, X509Certificate2? certificate, X509Chain? chain, SslPolicyErrors sslErrors)
@@ -31,7 +31,7 @@
         }
 ```
 
-# Option 2: Installing root Yandex certificate as trusted
+# Option 2: Install Yandex certificate to truststore
 
 ## Linux
 
