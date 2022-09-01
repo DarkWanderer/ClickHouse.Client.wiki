@@ -14,3 +14,7 @@ connection.QueryAsync<string>("select {p1:Int32}", new { p1 = 42 });
 # EntityFramework.Core
 
 `ClickHouse.Client` does not have direct support for `EntityFramework.Core`, but there are [external libraries](https://github.com/denis-ivanov/EntityFrameworkCore.ClickHouse) which provide this functionality
+
+# Linq2DB
+
+[Linq2DB](https://github.com/linq2db/linq2db/) offers native support for `ClickHouse.Client`
