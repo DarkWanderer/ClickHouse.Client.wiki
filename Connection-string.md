@@ -11,7 +11,8 @@
 |SessionId|Explicitly set session ID (string)|random GUID|
 |Timeout|Sets HTTP timeout duration|`120`|
 |Protocol|Sets protocol used (HTTP or HTTPS)|`http`|
-|UseServerTimezone|Use server timezone for datetime columns without TZ spec|`false`|
+|UseServerTimezone|Use server timezone for datetime columns without TZ spec|`true` in 6.0.0+, `false` before that|
+|UseCustomDecimals|Use `ClickHouseDecimal` class for decimal values|`false`|
 
 Example:
 `Host=clickhouse;Port=8123;Username=default;password=;Database=default`
