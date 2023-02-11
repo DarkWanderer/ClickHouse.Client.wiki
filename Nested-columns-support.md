@@ -26,7 +26,7 @@ await bulkCopy.WriteToServerAsync(new[] { row1, row2 }, CancellationToken.None);
 And we can get the results back in same way:
 ```C#
 using var reader = await connection.ExecuteReaderAsync("SELECT * FROM test.nested ORDER BY id ASC");
-var values = reader.GetFieldValues(); // First row
+var values = Enumerable.Range(0, reader.FieldCount).Select(reader.GetValue).ToArray(); // First row
 Assert.AreEqual(1, values[0]);  // `id` column
 CollectionAssert.AreEquivalent(new[] { 1, 2, 3 }, values[1] as IEnumerable); // `params.param_id` pseudo-column
 CollectionAssert.AreEquivalent(new[] { "v1", "v2", "v3" }, values[2] as IEnumerable); // `params.param_val` pseudo-column
