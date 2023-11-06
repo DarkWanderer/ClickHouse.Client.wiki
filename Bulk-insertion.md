@@ -21,14 +21,14 @@ Using `ClickHouseBulkCopy` requires:
 ```csharp
 using var connection = new ClickHouseConnection("Host=<host>;<..other parameters..>");
 
-using var bulkCopyInterface = new ClickHouseBulkCopy(connection)
+using var bulkCopy = new ClickHouseBulkCopy(connection)
 {
     DestinationTableName = "<database>.<table>",
+    ColumnNames = new[] {"col1", "col2"},
     BatchSize = 100000
 };
-
-// Example data to insert
-var values = Enumerable.Range(0, 1000000).Select(i => new object[] { (long)i, "value" + i.ToString() });
-await bulkCopyInterface.WriteToServerAsync(values);
+await bulkCopy.InitAsync(); // Prepares ClickHouseBulkCopy instance by loading target column types
+var values = Enumerable.Range(0, 1000000).Select(i => new object[] { (long)i, "value" + i.ToString() }); // Example generated data
+await bulkCopy.WriteToServerAsync(values);
 Console.WriteLine(bulkCopyInterface.RowsWritten);
 ```
